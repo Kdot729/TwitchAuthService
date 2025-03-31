@@ -1,0 +1,5 @@
+@TwitchAuthService_HostAddress = http://localhost:5128
+
+Accept: application/json
+
+###

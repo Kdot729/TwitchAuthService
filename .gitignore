@@ -1,0 +1,47 @@
+# User-specific files
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# Windows Installer files
+*.cab
+*.msi
+*.msm
+*.msp
+
+# Windows Installer files (for GAC, etc.)
+*.gch
+*.pdb
+*.dbmdl
+
+# Windows Installer Log files
+*.log
+
+# .NET build directories
+bin/
+obj/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Rider project files
+.idea/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Google Cloud credentials
+# This file should not be tracked; it's used to authenticate to Google APIs.
+*.json
+*.pem
+*.key
