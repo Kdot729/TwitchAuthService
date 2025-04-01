@@ -1,6 +1,7 @@
 using System.Text.Json;
 using TwitchAuthService.Configurations;
 using TwitchAuthService.Models;
+using TwitchAuthService.Utilities;
 
 namespace TwitchAuthService.Services
 {
@@ -46,7 +47,8 @@ namespace TwitchAuthService.Services
                     return null;
                 }
 
-                tokenData.CreatedAt = DateTime.UtcNow;
+                TokenExpirationHelper.SetTokenCreationTime(tokenData);
+
                 await _twitchTokenService.DeleteOldTokensAsync();
                 await _twitchTokenService.StoreTokenAsync(tokenData);
 
@@ -64,19 +66,14 @@ namespace TwitchAuthService.Services
         {
             var latestToken = await _twitchTokenService.GetLatestTokenAsync();
 
-            if (latestToken == null)
-            {
-                return null;
-            }
-
-            if (DateTime.UtcNow < latestToken.CreatedAt.AddSeconds(latestToken.ExpiresIn - 60))
+            if (latestToken == null || !TokenExpirationHelper.IsTokenExpired(latestToken))
             {
                 return latestToken;
             }
 
             var url = GetBaseUrl(_twitchConfig) +
-                      $"?grant_type=refresh_token" +
-                      $"&refresh_token={latestToken.RefreshToken}";
+                    $"&grant_type=refresh_token" +
+                    $"&refresh_token={latestToken.RefreshToken}";
 
             var response = await _httpClient.PostAsync(url, null);
             var responseContent = await response.Content.ReadAsStringAsync();
@@ -95,7 +92,7 @@ namespace TwitchAuthService.Services
                 return null;
             }
 
-            tokenData.CreatedAt = DateTime.UtcNow;
+            TokenExpirationHelper.SetTokenCreationTime(tokenData);
 
             if (string.IsNullOrEmpty(tokenData.RefreshToken))
             {
