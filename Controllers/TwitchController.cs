@@ -1,14 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
+using TwitchAuthService.Models;
 using TwitchAuthService.Services;
 
 namespace TwitchAuthService.Controllers
 {
     [ApiController]
     [Route("api/twitch")]
-    public class TwitchController(TwitchOAuthService twitchAuthenticateService, IConfiguration config) : ControllerBase
+    public class TwitchController(TwitchOAuthService twitchAuthenticateService, IConfiguration config, TwitchTokenService twitchTokenService) : ControllerBase
     {
         private readonly TwitchOAuthService _twitchAuthenticateService = twitchAuthenticateService;
         private readonly IConfiguration _config = config;
+        private readonly TwitchTokenService _twitchTokenService = twitchTokenService;
 
         [HttpGet("login")]
         public IActionResult Login()
@@ -60,6 +62,19 @@ namespace TwitchAuthService.Controllers
             }
 
             return Ok(token);
+        }
+
+        [HttpGet("access-token")]
+        public async Task<IActionResult> GetAccessToken()
+        {
+            var latestToken = await _twitchTokenService.GetLatestTokenAsync();
+
+            if (latestToken == null)
+            {
+                return NotFound("No token found.");
+            }
+
+            return Ok(new TwitchAccessToken { AccessToken = latestToken.AccessToken });
         }
     }
 }
