@@ -8,9 +8,11 @@ builder.Services.AddControllers();
 builder.Services.AddHttpClient();
 
 builder.Services.AddSingleton<TwitchConfig>();
-builder.Services.AddHttpClient<TwitchOAuthService>();
+builder.Services.AddScoped<TwitchOAuthService>();
 builder.Services.AddSingleton<TwitchTokenService>();
 builder.Services.AddSingleton<TwitchUrlBuilder>();
+builder.Services.AddHttpClient<HttpRequestProcessor>();
+
 
 var app = builder.Build();
 
