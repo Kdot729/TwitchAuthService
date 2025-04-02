@@ -1,31 +1,22 @@
 using Microsoft.AspNetCore.Mvc;
 using TwitchAuthService.Models;
 using TwitchAuthService.Services;
+using TwitchAuthService.Utilities;
 
 namespace TwitchAuthService.Controllers
 {
     [ApiController]
     [Route("api/twitch")]
-    public class TwitchController(TwitchOAuthService twitchAuthenticateService, IConfiguration config, TwitchTokenService twitchTokenService) : ControllerBase
+    public class TwitchController(TwitchOAuthService twitchAuthenticateService, TwitchTokenService twitchTokenService, TwitchUrlBuilder twitchUrlBuilder) : ControllerBase
     {
         private readonly TwitchOAuthService _twitchAuthenticateService = twitchAuthenticateService;
-        private readonly IConfiguration _config = config;
         private readonly TwitchTokenService _twitchTokenService = twitchTokenService;
+        private readonly TwitchUrlBuilder _twitchUrlBuilder = twitchUrlBuilder;
 
         [HttpGet("login")]
         public IActionResult Login()
         {
-            var clientId = _config["Twitch:ClientId"];
-            var redirectUri = _config["Twitch:RedirectUri"];
-            var scope = "user:read:email";
-
-            var authorizationUrl = $"https://id.twitch.tv/oauth2/authorize" +
-                                     $"?client_id={clientId}" +
-                                     $"&redirect_uri={redirectUri}" +
-                                     $"&response_type=code" +
-                                     $"&scope={scope}";
-
-            return Redirect(authorizationUrl);
+            return Redirect(_twitchUrlBuilder.GetAuthorizationUrl());
         }
 
         private BadRequestObjectResult HandleMissingToken(string reason)

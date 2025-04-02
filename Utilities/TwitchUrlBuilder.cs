@@ -20,5 +20,15 @@ namespace TwitchAuthService.Utilities
             GetBaseUrl() +
             $"&grant_type=refresh_token" +
             $"&refresh_token={refreshToken}";
+
+        public string GetAuthorizationUrl()
+        {
+            var scope = "user:read:email";
+            return $"https://id.twitch.tv/oauth2/authorize" +
+                                     $"?client_id={_twitchConfig.ClientId}" +
+                                     $"&redirect_uri={_twitchConfig.RedirectUri}" +
+                                     $"&response_type=code" +
+                                     $"&scope={scope}";
+        }
     }
 }

@@ -1,5 +1,4 @@
 using System.Text.Json;
-using TwitchAuthService.Configurations;
 using TwitchAuthService.Models;
 using TwitchAuthService.Utilities;
 
