@@ -5,7 +5,7 @@ using TwitchAuthService.Utilities;
 
 namespace TwitchAuthService.Services
 {
-    public class TwitchOAuthService(HttpClient httpClient, TwitchTokenService twitchTokenService, TwitchConfig twitchConfig)
+    public class TwitchOAuthService(HttpClient httpClient, TwitchTokenService twitchTokenService, TwitchUrlBuilder twitchUrlBuilder)
     {
         private static readonly JsonSerializerOptions _jsonOptions = new()
         {
@@ -14,21 +14,11 @@ namespace TwitchAuthService.Services
 
         private readonly HttpClient _httpClient = httpClient;
         private readonly TwitchTokenService _twitchTokenService = twitchTokenService;
-        private readonly TwitchConfig _twitchConfig = twitchConfig;
-
-        private static string GetBaseUrl(TwitchConfig twitchConfig) =>
-            $"https://id.twitch.tv/oauth2/token" +
-            $"?client_id={twitchConfig.ClientId}" +
-            $"&client_secret={twitchConfig.ClientSecret}";
+        private readonly TwitchUrlBuilder _twitchUrlBuilder = twitchUrlBuilder;
 
         public async Task<TwitchToken?> ExchangeCodeForTokenAsync(string code)
         {
-            var url = GetBaseUrl(_twitchConfig) +
-                      $"&code={code}" +
-                      $"&grant_type=authorization_code" +
-                      $"&redirect_uri={_twitchConfig.RedirectUri}";
-
-            var response = await _httpClient.PostAsync(url, null);
+            var response = await _httpClient.PostAsync(_twitchUrlBuilder.GetTokenExchangeUrl(code), null);
             var responseContent = await response.Content.ReadAsStringAsync();
 
             if (!response.IsSuccessStatusCode)
@@ -71,11 +61,7 @@ namespace TwitchAuthService.Services
                 return latestToken;
             }
 
-            var url = GetBaseUrl(_twitchConfig) +
-                    $"&grant_type=refresh_token" +
-                    $"&refresh_token={latestToken.RefreshToken}";
-
-            var response = await _httpClient.PostAsync(url, null);
+            var response = await _httpClient.PostAsync(_twitchUrlBuilder.GetTokenExchangeUrl(latestToken.RefreshToken), null);
             var responseContent = await response.Content.ReadAsStringAsync();
 
             if (!response.IsSuccessStatusCode)
