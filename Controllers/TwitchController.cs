@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using TwitchAuthService.Models;
+using TwitchAuthService.DTOs;
 using TwitchAuthService.Services;
 using TwitchAuthService.Utilities;
 

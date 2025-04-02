@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace TwitchAuthService.Models
+namespace TwitchAuthService.DTOs
 {
     public class TwitchAccessToken
     {
