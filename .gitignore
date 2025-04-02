@@ -40,8 +40,12 @@ ScaffoldingReadMe.txt
 *.userosscache
 *.sln.docstates
 
-# Google Cloud credentials
-# This file should not be tracked; it's used to authenticate to Google APIs.
-*.json
-*.pem
-*.key
+Properties/launchSettings.json
+
+# Ignore user-secrets
+secrets.json
+
+# Ignore environment-specific config
+appsettings.Development.json
+appsettings.Staging.json
+appsettings.Production.json
