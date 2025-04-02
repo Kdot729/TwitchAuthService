@@ -7,11 +7,6 @@ namespace TwitchAuthService.Services
 {
     public class TwitchOAuthService(HttpClient httpClient, TwitchTokenService twitchTokenService, TwitchUrlBuilder twitchUrlBuilder)
     {
-        private static readonly JsonSerializerOptions _jsonOptions = new()
-        {
-            PropertyNameCaseInsensitive = true
-        };
-
         private readonly HttpClient _httpClient = httpClient;
         private readonly TwitchTokenService _twitchTokenService = twitchTokenService;
         private readonly TwitchUrlBuilder _twitchUrlBuilder = twitchUrlBuilder;
@@ -29,7 +24,7 @@ namespace TwitchAuthService.Services
 
             try
             {
-                var tokenData = JsonSerializer.Deserialize<TwitchToken>(responseContent, _jsonOptions);
+                var tokenData = JsonSerializerUtility.Deserialize<TwitchToken>(responseContent);
 
                 if (tokenData == null || string.IsNullOrEmpty(tokenData.AccessToken))
                 {
@@ -70,7 +65,7 @@ namespace TwitchAuthService.Services
                 return null;
             }
 
-            var tokenData = JsonSerializer.Deserialize<TwitchToken>(responseContent, _jsonOptions);
+            var tokenData = JsonSerializerUtility.Deserialize<TwitchToken>(responseContent);
 
             if (tokenData == null)
             {
