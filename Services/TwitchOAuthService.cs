@@ -5,7 +5,7 @@ using TwitchAuthService.Utilities;
 
 namespace TwitchAuthService.Services
 {
-    public class TwitchAuthenticateService(HttpClient httpClient, TwitchTokenService twitchTokenService, TwitchConfig twitchConfig)
+    public class TwitchOAuthService(HttpClient httpClient, TwitchTokenService twitchTokenService, TwitchConfig twitchConfig)
     {
         private static readonly JsonSerializerOptions _jsonOptions = new()
         {

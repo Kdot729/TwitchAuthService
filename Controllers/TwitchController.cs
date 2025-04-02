@@ -5,9 +5,9 @@ namespace TwitchAuthService.Controllers
 {
     [ApiController]
     [Route("api/twitch")]
-    public class TwitchController(TwitchAuthenticateService twitchAuthenticateService, IConfiguration config) : ControllerBase
+    public class TwitchController(TwitchOAuthService twitchAuthenticateService, IConfiguration config) : ControllerBase
     {
-        private readonly TwitchAuthenticateService _twitchAuthenticateService = twitchAuthenticateService;
+        private readonly TwitchOAuthService _twitchAuthenticateService = twitchAuthenticateService;
         private readonly IConfiguration _config = config;
 
         [HttpGet("login")]
