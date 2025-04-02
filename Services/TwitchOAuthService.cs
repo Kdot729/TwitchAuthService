@@ -4,20 +4,19 @@ using TwitchAuthService.Utilities;
 
 namespace TwitchAuthService.Services
 {
-    public class TwitchOAuthService(HttpClient httpClient, TwitchTokenService twitchTokenService, TwitchUrlBuilder twitchUrlBuilder)
+    public class TwitchOAuthService(TwitchTokenService twitchTokenService, TwitchUrlBuilder twitchUrlBuilder, HttpRequestProcessor httpRequestProcessor)
     {
-        private readonly HttpClient _httpClient = httpClient;
         private readonly TwitchTokenService _twitchTokenService = twitchTokenService;
         private readonly TwitchUrlBuilder _twitchUrlBuilder = twitchUrlBuilder;
+        private readonly HttpRequestProcessor _httpRequestProcessor = httpRequestProcessor;
 
         public async Task<TwitchToken?> ExchangeCodeForTokenAsync(string code)
         {
-            var response = await _httpClient.PostAsync(_twitchUrlBuilder.GetTokenExchangeUrl(code), null);
-            var responseContent = await response.Content.ReadAsStringAsync();
+            var url = _twitchUrlBuilder.GetTokenExchangeUrl(code);
+            var responseContent = await _httpRequestProcessor.GetResponseContentAsync(url);
 
-            if (!response.IsSuccessStatusCode)
+            if (responseContent == null)
             {
-                Console.WriteLine($"Error exchanging code for token: {response.StatusCode}");
                 return null;
             }
 
@@ -55,12 +54,11 @@ namespace TwitchAuthService.Services
                 return latestToken;
             }
 
-            var response = await _httpClient.PostAsync(_twitchUrlBuilder.GetTokenExchangeUrl(latestToken.RefreshToken), null);
-            var responseContent = await response.Content.ReadAsStringAsync();
+            var url = _twitchUrlBuilder.GetTokenExchangeUrl(latestToken.RefreshToken);
+            var responseContent = await _httpRequestProcessor.GetResponseContentAsync(url);
 
-            if (!response.IsSuccessStatusCode)
+            if (responseContent == null)
             {
-                Console.WriteLine($"Error refreshing token: {response.StatusCode}");
                 return null;
             }
 
