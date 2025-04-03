@@ -42,19 +42,6 @@ namespace TwitchAuthService.Controllers
             return Ok(token);
         }
 
-        [HttpGet("token")]
-        public async Task<IActionResult> GetUserToken()
-        {
-            var token = await _twitchAuthenticateService.RefreshUserTokenAsync();
-
-            if (token == null)
-            {
-                return HandleMissingToken("retrieve");
-            }
-
-            return Ok(token);
-        }
-
         [HttpGet("access-token")]
         public async Task<IActionResult> GetAccessToken()
         {
