@@ -1,10 +1,12 @@
+using Microsoft.Extensions.Options;
 using TwitchAuthService.Configurations;
 
 namespace TwitchAuthService.Utilities
 {
-    public class TwitchUrlBuilder(TwitchConfig twitchConfig)
+    public class TwitchUrlBuilder(IOptions<TwitchConfig> twitchConfig)
     {
-        private readonly TwitchConfig _twitchConfig = twitchConfig;
+        private readonly TwitchConfig _twitchConfig = twitchConfig.Value;
+
         private string GetBaseUrl() =>
             $"https://id.twitch.tv/oauth2/token" +
             $"?client_id={_twitchConfig.ClientId}" +
