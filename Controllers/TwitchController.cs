@@ -7,11 +7,12 @@ namespace TwitchAuthService.Controllers
 {
     [ApiController]
     [Route("api/twitch")]
-    public class TwitchController(TwitchOAuthService twitchAuthenticateService, TwitchTokenService twitchTokenService, TwitchUrlBuilder twitchUrlBuilder) : ControllerBase
+    public class TwitchController(TwitchOAuthService twitchAuthenticateService, TwitchTokenService twitchTokenService, TwitchUrlBuilder twitchUrlBuilder, TwitchTokenRefresher twitchTokenRefresher) : ControllerBase
     {
         private readonly TwitchOAuthService _twitchAuthenticateService = twitchAuthenticateService;
         private readonly TwitchTokenService _twitchTokenService = twitchTokenService;
         private readonly TwitchUrlBuilder _twitchUrlBuilder = twitchUrlBuilder;
+        private readonly TwitchTokenRefresher _twitchTokenRefresher = twitchTokenRefresher;
 
         [HttpGet("login")]
         public IActionResult Login()
@@ -45,14 +46,14 @@ namespace TwitchAuthService.Controllers
         [HttpGet("access-token")]
         public async Task<IActionResult> GetAccessToken()
         {
-            var latestToken = await _twitchTokenService.GetLatestTokenAsync();
+            var token = await _twitchTokenRefresher.RefreshTokenIfExpiredAsync();
 
-            if (latestToken == null)
+            if (token == null)
             {
-                return NotFound("No token found.");
+                return NotFound("Unable to refresh or retrieve a valid token.");
             }
 
-            return Ok(new TwitchAccessToken { AccessToken = latestToken.AccessToken });
+            return Ok(new TwitchAccessToken { AccessToken = token.AccessToken });
         }
     }
 }
