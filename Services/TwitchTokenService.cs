@@ -1,18 +1,14 @@
+using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using Twitch.Shared.Configurations;
+using Twitch.Shared.Repositories;
 using TwitchAuthService.Models;
 
 namespace TwitchAuthService.Services
 {
-    public class TwitchTokenService
+    public class TwitchTokenService(MongoClientProvider mongoClientProvider, IOptions<MongoConfig> mongoConfig)
     {
-        private readonly IMongoCollection<TwitchToken> _collection;
-
-        public TwitchTokenService(IConfiguration config)
-        {
-            var mongoClient = new MongoClient(config["MongoDB:ConnectionString"]);
-            var database = mongoClient.GetDatabase(config["MongoDB:DatabaseName"]);
-            _collection = database.GetCollection<TwitchToken>(config["MongoDB:CollectionName"]);
-        }
+        private readonly IMongoCollection<TwitchToken> _collection = mongoClientProvider.GetTypedCollection<TwitchToken>(mongoConfig.Value.CollectionName);
 
         public async Task<TwitchToken> GetLatestTokenAsync()
         {

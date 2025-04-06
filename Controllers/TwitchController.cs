@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using TwitchAuthService.DTOs;
+using Twitch.Shared.DTOs;
 using TwitchAuthService.Services;
 using TwitchAuthService.Utilities;
 
@@ -53,7 +53,7 @@ namespace TwitchAuthService.Controllers
                 return NotFound("Unable to refresh or retrieve a valid token.");
             }
 
-            return Ok(new TwitchAccessToken { AccessToken = token.AccessToken });
+            return Ok(new AccessTokenDTO { AccessToken = token.AccessToken });
         }
     }
 }

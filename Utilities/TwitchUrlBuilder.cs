@@ -1,5 +1,5 @@
 using Microsoft.Extensions.Options;
-using TwitchAuthService.Configurations;
+using Twitch.Shared.Configurations;
 
 namespace TwitchAuthService.Utilities
 {

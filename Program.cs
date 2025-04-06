@@ -1,28 +1,41 @@
-using TwitchAuthService.Configurations;
+namespace TwitchAuthService;
+
+using Twitch.Shared.Configurations;
+using Twitch.Shared.Repositories;
 using TwitchAuthService.Services;
 using TwitchAuthService.Utilities;
 
-var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddControllers();
-
-builder.Services.Configure<TwitchConfig>(builder.Configuration.GetSection("TwitchConfig"));
-
-builder.Services.AddScoped<TwitchOAuthService>();
-builder.Services.AddScoped<TwitchTokenRefresher>();
-builder.Services.AddSingleton<TwitchTokenService>();
-builder.Services.AddSingleton<TwitchUrlBuilder>();
-builder.Services.AddHttpClient<HttpRequestProcessor>();
-
-
-var app = builder.Build();
-
-if (app.Environment.IsDevelopment())
+public class Program
 {
-    app.UseDeveloperExceptionPage();
-}
+    public static async Task Main(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
 
-app.UseRouting();
-app.UseAuthorization();
-app.MapControllers();
-app.Run();
+        builder.Services.AddControllers();
+
+        builder.Services.Configure<TwitchConfig>(
+            builder.Configuration.GetSection("TwitchConfig"));
+        builder.Services.Configure<MongoConfig>(
+            builder.Configuration.GetSection("MongoConfig"));
+
+        builder.Services.AddSingleton<MongoClientProvider>();
+        builder.Services.AddScoped<TwitchOAuthService>();
+        builder.Services.AddScoped<TwitchTokenRefresher>();
+        builder.Services.AddSingleton<TwitchTokenService>();
+        builder.Services.AddSingleton<TwitchUrlBuilder>();
+        builder.Services.AddHttpClient<HttpRequestProcessor>();
+
+        var app = builder.Build();
+
+        if (app.Environment.IsDevelopment())
+        {
+            app.UseDeveloperExceptionPage();
+        }
+
+        app.UseRouting();
+        app.UseAuthorization();
+        app.MapControllers();
+
+        await app.RunAsync();
+    }
+}
