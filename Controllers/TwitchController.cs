@@ -7,10 +7,9 @@ namespace TwitchAuthService.Controllers
 {
     [ApiController]
     [Route("api/twitch")]
-    public class TwitchController(TwitchOAuthService twitchAuthenticateService, TwitchTokenService twitchTokenService, TwitchUrlBuilder twitchUrlBuilder, TwitchTokenRefresher twitchTokenRefresher) : ControllerBase
+    public class TwitchController(TwitchOAuthService twitchAuthenticateService, TwitchUrlBuilder twitchUrlBuilder, TwitchTokenRefresher twitchTokenRefresher) : ControllerBase
     {
         private readonly TwitchOAuthService _twitchAuthenticateService = twitchAuthenticateService;
-        private readonly TwitchTokenService _twitchTokenService = twitchTokenService;
         private readonly TwitchUrlBuilder _twitchUrlBuilder = twitchUrlBuilder;
         private readonly TwitchTokenRefresher _twitchTokenRefresher = twitchTokenRefresher;
 
