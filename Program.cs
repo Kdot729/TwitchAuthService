@@ -21,6 +21,7 @@ public class Program
         builder.Services.AddSingleton<MongoClientProvider>();
         builder.Services.AddScoped<TwitchOAuthService>();
         builder.Services.AddScoped<TwitchTokenRefresher>();
+        builder.Services.AddScoped<AccessTokenRetriever>();
         builder.Services.AddSingleton<TwitchTokenService>();
         builder.Services.AddSingleton<TwitchUrlBuilder>();
         builder.Services.AddHttpClient<HttpRequestProcessor>();
