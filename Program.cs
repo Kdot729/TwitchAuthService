@@ -2,6 +2,7 @@ namespace TwitchAuthService;
 
 using Twitch.Shared.Configurations;
 using Twitch.Shared.Repositories;
+using TwitchAuthService.Repositories;
 using TwitchAuthService.Services;
 using TwitchAuthService.Utilities;
 
@@ -22,7 +23,7 @@ public class Program
         builder.Services.AddScoped<TwitchOAuthService>();
         builder.Services.AddScoped<TwitchTokenRefresher>();
         builder.Services.AddScoped<AccessTokenRetriever>();
-        builder.Services.AddSingleton<TwitchTokenService>();
+        builder.Services.AddSingleton<TwitchTokenRepository>();
         builder.Services.AddSingleton<TwitchUrlBuilder>();
         builder.Services.AddHttpClient<HttpRequestProcessor>();
 

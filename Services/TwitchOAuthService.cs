@@ -1,12 +1,13 @@
 using System.Text.Json;
 using TwitchAuthService.Models;
+using TwitchAuthService.Repositories;
 using TwitchAuthService.Utilities;
 
 namespace TwitchAuthService.Services
 {
-    public class TwitchOAuthService(TwitchTokenService twitchTokenService, TwitchUrlBuilder twitchUrlBuilder, HttpRequestProcessor httpRequestProcessor)
+    public class TwitchOAuthService(TwitchTokenRepository twitchTokenRepository, TwitchUrlBuilder twitchUrlBuilder, HttpRequestProcessor httpRequestProcessor)
     {
-        private readonly TwitchTokenService _twitchTokenService = twitchTokenService;
+        private readonly TwitchTokenRepository _twitchTokenRepository = twitchTokenRepository;
         private readonly TwitchUrlBuilder _twitchUrlBuilder = twitchUrlBuilder;
         private readonly HttpRequestProcessor _httpRequestProcessor = httpRequestProcessor;
 
@@ -32,8 +33,8 @@ namespace TwitchAuthService.Services
 
                 TokenExpirationHelper.SetTokenCreationTime(tokenData);
 
-                await _twitchTokenService.DeleteOldTokensAsync();
-                await _twitchTokenService.StoreTokenAsync(tokenData);
+                await _twitchTokenRepository.DeleteOldTokensAsync();
+                await _twitchTokenRepository.StoreTokenAsync(tokenData);
 
                 return tokenData;
             }

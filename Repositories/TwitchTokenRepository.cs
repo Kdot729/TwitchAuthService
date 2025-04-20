@@ -4,9 +4,9 @@ using Twitch.Shared.Configurations;
 using Twitch.Shared.Repositories;
 using TwitchAuthService.Models;
 
-namespace TwitchAuthService.Services
+namespace TwitchAuthService.Repositories
 {
-    public class TwitchTokenService(MongoClientProvider mongoClientProvider, IOptions<MongoConfig> mongoConfig)
+    public class TwitchTokenRepository(MongoClientProvider mongoClientProvider, IOptions<MongoConfig> mongoConfig)
     {
         private readonly IMongoCollection<TwitchToken> _collection = mongoClientProvider.GetTypedCollection<TwitchToken>(mongoConfig.Value.CollectionName);
 

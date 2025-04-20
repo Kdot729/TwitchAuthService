@@ -1,17 +1,18 @@
 using TwitchAuthService.Models;
+using TwitchAuthService.Repositories;
 using TwitchAuthService.Utilities;
 
 namespace TwitchAuthService.Services
 {
-    public class TwitchTokenRefresher(TwitchTokenService twitchTokenService, TwitchUrlBuilder twitchUrlBuilder, HttpRequestProcessor httpRequestProcessor)
+    public class TwitchTokenRefresher(TwitchTokenRepository twitchTokenRepository, TwitchUrlBuilder twitchUrlBuilder, HttpRequestProcessor httpRequestProcessor)
     {
-        private readonly TwitchTokenService _twitchTokenService = twitchTokenService;
+        private readonly TwitchTokenRepository _twitchTokenRepository = twitchTokenRepository;
         private readonly TwitchUrlBuilder _twitchUrlBuilder = twitchUrlBuilder;
         private readonly HttpRequestProcessor _httpRequestProcessor = httpRequestProcessor;
 
         public async Task<TwitchToken?> RefreshTokenIfExpiredAsync()
         {
-            var latestToken = await _twitchTokenService.GetLatestTokenAsync();
+            var latestToken = await _twitchTokenRepository.GetLatestTokenAsync();
 
             if (latestToken == null || !TokenExpirationHelper.IsTokenExpired(latestToken))
             {
@@ -41,8 +42,8 @@ namespace TwitchAuthService.Services
                 tokenData.RefreshToken = latestToken.RefreshToken;
             }
 
-            await _twitchTokenService.DeleteOldTokensAsync();
-            await _twitchTokenService.StoreTokenAsync(tokenData);
+            await _twitchTokenRepository.DeleteOldTokensAsync();
+            await _twitchTokenRepository.StoreTokenAsync(tokenData);
 
             return tokenData;
         }
